@@ -1,7 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:my_app2/utils/routes.dart';
 
-class LoginPage extends StatelessWidget {
+class LoginPage extends StatefulWidget {
+  @override
+  State<LoginPage> createState() => _LoginPageState();
+}
+
+class _LoginPageState extends State<LoginPage> {
+  String name = "";
+  bool changebtn = false;
+
   Widget build(BuildContext context) {
     return Material(
       color: Colors.white,
@@ -15,7 +23,7 @@ class LoginPage extends StatelessWidget {
             SizedBox(height: 10),
 
             Text(
-              "Login your account",
+              "Welcome $name",
               style: TextStyle(
                 fontSize: 22,
                 color: Colors.purple,
@@ -33,6 +41,11 @@ class LoginPage extends StatelessWidget {
                       hintText: "Enter username",
                       labelText: "Username",
                     ),
+
+                    onChanged: (value) {
+                      name = value;
+                      setState(() {});
+                    },
                   ),
 
                   SizedBox(height: 10),
@@ -47,9 +60,42 @@ class LoginPage extends StatelessWidget {
 
                   SizedBox(height: 80),
 
-                  ElevatedButton(
+                  InkWell(
+                    onTap: () async{
+                      setState(() {
+                        changebtn = true;
+                      });
+
+                      await Future.delayed(Duration(seconds:1));
+                      Navigator.pushNamed(context, MyRoutes.homeroute);
+                    },
+                    child: AnimatedContainer(
+                      duration: Duration(seconds: 1),
+                      height: 50,
+                      width: changebtn ? 50 : 150,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: Colors.deepPurple,
+                        shape: changebtn ? BoxShape.circle : BoxShape.rectangle,
+
+                        //borderRadius: BorderRadius.circular(changebtn?50:8),
+                      ),
+                      child: changebtn
+                          ? Icon(Icons.done, color: Colors.white)
+                          : Text(
+                              "Login",
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 15,
+                              ),
+                            ),
+                    ),
+                  ),
+
+                  /*ElevatedButton(
                     onPressed: () {
-                      Navigator.pushNamed(context,MyRoutes.homeroute);
+                      Navigator.pushNamed(context, MyRoutes.homeroute);
                     },
                     child: Text("Login"),
 
@@ -62,7 +108,7 @@ class LoginPage extends StatelessWidget {
                         fontSize: 18,
                       ),
                     ),
-                  ),
+                  ),*/
                 ],
               ),
             ),
