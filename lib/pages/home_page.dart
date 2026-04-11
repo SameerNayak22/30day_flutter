@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:my_app2/widgets/drawer.dart';
 
 class HomePage extends StatelessWidget {
   int s = 5;
@@ -12,7 +13,7 @@ class HomePage extends StatelessWidget {
 
         body: Center(child: Container(child: Text("Sameer ki app"))),
 
-        drawer: Drawer(),
+        drawer: MyDrawer(),
       );
   }
 

@@ -22,8 +22,9 @@ class MyApp extends StatelessWidget {
 
       darkTheme: ThemeData(brightness: Brightness.dark),
 
+debugShowCheckedModeBanner: false,
 
-      initialRoute: MyRoutes.loginroute,
+      initialRoute: MyRoutes.homeroute,
 
       routes: {
         MyRoutes.homeroute:(context)=>HomePage(),
